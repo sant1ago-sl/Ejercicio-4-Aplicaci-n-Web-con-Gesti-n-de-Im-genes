@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Imágenes - S3 Cloud</title>
+  <meta name="description" content="Sube y gestiona tus fotografías usando almacenamiento seguro en la nube (Amazon S3).">
+  <!-- Modern Typography: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Boxicons for UI elements -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <i class='bx bx-cloud-upload'></i>
+        <h1>S3 <span>CloudGallery</span></h1>
+      </div>
+      <p class="subtitle">Gestión segura de fotografías con carga directa</p>
+    </header>
+
+    <main>
+      <!-- Upload Section -->
+      <section class="upload-section">
+        <div class="upload-container" id="drop-zone">
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="upload-content">
+            <div class="upload-icon-wrapper">
+              <i class='bx bx-image-add'></i>
+            </div>
+            <h2>Arrastra tus imágenes aquí</h2>
+            <p>o</p>
+            <button id="browseBtn" class="btn primary-btn">Examinar archivos</button>
+            <p class="file-limits">Admite JPEG, PNG, WEBP (Max 5MB)</p>
+          </div>
+          <div id="upload-preview" class="hidden">
+             <p id="file-name"></p>
+             <button id="uploadBtn" class="btn success-btn">
+                <i class='bx bx-upload'></i> Subir a S3
+             </button>
+             <button id="cancelBtn" class="btn danger-btn ghost">Cancelar</button>
+          </div>
+        </div>
+        <!-- Status Notification -->
+        <div id="status" class="status-toast hidden"></div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section class="gallery-section">
+        <div class="gallery-header">
+          <h2><i class='bx bx-images'></i> Tus Fotografías</h2>
+          <button id="refreshBtn" class="btn icon-btn" title="Actualizar galería"><i class='bx bx-refresh'></i></button>
+        </div>
+        <div id="gallery" class="gallery-grid">
+          <!-- Images will be injected here -->
+          <div class="loading-state">
+            <i class='bx bx-loader-alt bx-spin'></i>
+            <p>Cargando galería...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
